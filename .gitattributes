@@ -1,2 +1,3 @@
-# Shell scripts run with LF line endings everywhere, including a Windows checkout.
-*.sh text eol=lf
+# The same line endings everywhere, including a Windows checkout: docs/vectors.json
+# is compared byte for byte, and shell scripts need it.
+* text=auto eol=lf
