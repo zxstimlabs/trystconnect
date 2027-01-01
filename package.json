@@ -1,0 +1,44 @@
+{
+  "name": "trystconnect",
+  "version": "0.0.0",
+  "description": "Tryst: an open, privacy-first protocol for connecting dapps to wallets across devices. Prototype, not audited.",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "sideEffects": false,
+  "exports": {
+    "./core": "./src/core/index.ts",
+    "./dapp": "./src/dapp/index.ts",
+    "./dapp/terminal": "./src/dapp/terminal.ts",
+    "./wallet": "./src/wallet/index.ts",
+    "./relay": "./src/relay/index.ts",
+    "./sqlite-store": "./src/core/sqlite-store.ts"
+  },
+  "scripts": {
+    "relay": "bun src/relay/main.ts",
+    "wallet": "bun src/test-wallet/main.ts",
+    "deploy:local": "bun deploy/local.ts",
+    "deploy:cloudflare": "bun deploy/cloudflare.ts",
+    "deploy:check": "bun deploy/check.ts",
+    "typecheck": "bun --bun tsc --noEmit && bun --bun tsc --noEmit -p deploy/pages",
+    "lint": "bun tools/lint/oxlint.ts --type-aware --type-check",
+    "lint:fix": "bun tools/lint/oxlint.ts --type-aware --fix",
+    "test": "bun test --parallel",
+    "try": "bun scripts/try.ts",
+    "vectors": "bun scripts/vectors.ts"
+  },
+  "dependencies": {
+    "@noble/ciphers": "1.3.0",
+    "@noble/curves": "1.9.1",
+    "@noble/hashes": "1.8.0",
+    "qr": "0.7.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "7.0.2",
+    "viem": "2.58.4"
+  }
+}

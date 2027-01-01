@@ -1,0 +1,111 @@
+:root {
+  --ground: #edf2ee;
+  --card: #ffffff;
+  --ink: #12261e;
+  --soft: #4d6157;
+  --line: #cbd8d0;
+  --leaf: #0b5d43;
+  --on-leaf: #ffffff;
+  --sun: #f4b82e;
+  --alarm: #a8321b;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0c1713;
+    --card: #15251e;
+    --ink: #e6efe9;
+    --soft: #a3b7ac;
+    --line: #2c463b;
+    --leaf: #57cfa3;
+    --on-leaf: #06231a;
+    --alarm: #ff9479;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--ink);
+  font: 17px/1.5 system-ui, sans-serif;
+}
+header, main, footer { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header { display: flex; align-items: center; gap: 12px; padding-block: 20px; }
+header strong { font-size: 20px; letter-spacing: -0.01em; }
+.tag { margin-left: auto; font-size: 14px; color: var(--soft); }
+main { flex: 1; }
+footer { padding-block: 32px 24px; font-size: 14px; color: var(--soft); }
+footer p { margin: 0 0 4px; max-width: 75ch; }
+
+h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+p { margin: 0 0 16px; max-width: 60ch; }
+a { color: var(--leaf); text-underline-offset: 3px; }
+code { display: block; font: 13px/1.5 var(--mono); word-break: break-all; color: var(--soft); }
+.soft { color: var(--soft); font-size: 15px; }
+.number { font-variant-numeric: tabular-nums; }
+.problem { color: var(--alarm); font-weight: 600; }
+.address { font: 15px/1.5 var(--mono); overflow-wrap: anywhere; max-width: none; }
+
+.card { padding: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+button, input { font: inherit; color: inherit; min-height: 48px; border-radius: 10px; }
+button { padding: 0 20px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-weight: 600; }
+button.main { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
+button.quiet { border-color: transparent; background: none; color: var(--soft); padding: 0 8px; margin-left: -8px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+button:disabled { opacity: 0.55; cursor: default; }
+input { padding: 0 14px; border: 1px solid var(--soft); background: var(--card); min-width: 0; flex: 1 1 200px; }
+label { display: block; margin-bottom: 6px; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+/* The dapp's page */
+.dapp main { display: grid; gap: 40px; align-items: start; }
+@media (min-width: 920px) { .dapp main { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
+.relay { padding-top: 8px; }
+.relay p { font-size: 15px; color: var(--soft); }
+.relay ol { margin: 0; padding: 0; list-style: none; }
+/* Whatever comes after the list */
+.relay ol + p { padding-top: 16px; border-top: 1px solid var(--line); }
+.relay li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.relay b { font-family: var(--mono); font-size: 13px; font-weight: 600; }
+.scan { display: flex; flex-wrap: wrap; gap: 28px; margin-bottom: 16px; }
+.scan > div:last-child { flex: 1 1 210px; }
+.qr { flex: 0 1 280px; align-self: start; background: #fff; border-radius: 10px; line-height: 0; }
+.qr svg { width: 100%; fill: #12261e; }
+.steps { margin: 0 0 16px; padding-left: 1.3em; }
+.steps li { margin-bottom: 8px; }
+.digits { margin-bottom: 16px; }
+.digits input { flex: 0 0 7ch; font: 600 28px/1 var(--mono); letter-spacing: 0.18em; height: 60px; width: 7ch; }
+.digits button { min-height: 60px; }
+.action { margin-bottom: 16px; }
+.done { margin: 24px 0 16px; padding: 0; list-style: none; }
+.done li { padding: 12px 0; border-top: 1px solid var(--line); }
+.done strong { display: block; overflow-wrap: anywhere; }
+.done .bad div { color: var(--alarm); }
+
+/* Three dots that come and go while the other side is thinking */
+.waiting { animation: wait 1.6s ease-in-out infinite; }
+@keyframes wait { 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .waiting { animation: none; } }
+
+/* The wallet, on a phone */
+.wallet header, .wallet main, .wallet footer { max-width: 520px; }
+.wallet .card { padding: 22px; margin-bottom: 32px; }
+.wallet h1 { font-size: 26px; }
+.wallet h2 { margin-top: 24px; }
+#notice p { padding: 12px 16px; border-radius: 10px; background: var(--ink); color: var(--ground); overflow-wrap: anywhere; }
+#notice a { color: inherit; }
+.code { margin: 8px 0 16px; font: 700 clamp(64px, 22vw, 96px)/1 var(--mono); letter-spacing: 0.08em; }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: sticky; bottom: 0; padding: 12px 0 max(4px, env(safe-area-inset-bottom)); background: var(--card); }
+.choice button { min-height: 56px; }
+.choice button:only-child { grid-column: 1 / -1; }
+dl { margin: 0 0 16px; }
+dt { font-size: 14px; color: var(--soft); }
+dd { margin: 0 0 12px; overflow-wrap: anywhere; white-space: pre-line; }
+dd.block { padding: 12px; border: 1px solid var(--line); border-radius: 10px; white-space: pre-wrap; max-height: 40vh; overflow: auto; }
+.connection { justify-content: space-between; }

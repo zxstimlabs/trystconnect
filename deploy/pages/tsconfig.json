@@ -1,0 +1,6 @@
+{
+  // The pages run in a browser: its types, not Bun's.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "lib": ["ESNext", "DOM", "DOM.Iterable"], "types": [] },
+  "include": ["."]
+}

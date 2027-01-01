@@ -1,0 +1,79 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "import", "oxc"],
+  "jsPlugins": ["./tools/lint/agent-rules.js"],
+  "options": { "typeAware": true },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "rules": {
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/await-thenable": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/restrict-template-expressions": "error",
+    "import/no-cycle": "error"
+  },
+  "ignorePatterns": ["dist/**", "scratch/**"],
+  "overrides": [
+    {
+      // bun:test's types say `expect(p).rejects.toThrow()` returns no promise,
+      // but it does, and the await is needed: the rule only sees the types.
+      "files": ["test/**"],
+      "rules": { "typescript/await-thenable": "off", "agent/test-time-limit": "error" }
+    },
+    {
+      "files": ["src/core/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "regex": "(^|/)(dapp|wallet|relay|test-wallet)(/|$)", "message": "src/core is the protocol both sides share, so it can't import from them. Move what you need into src/core." },
+          { "regex": "^(bun|bun:.*|node:.*|viem.*)$", "message": "src/core runs in browsers too: no Bun, Node or viem. (sqlite-store.ts is the exception.)" },
+          { "regex": "^@(walletconnect|reown)/", "message": "Clean-room: never depend on or copy from these packages (docs/compatibility.md)." }
+        ] }]
+      }
+    },
+    {
+      // Stores sessions with bun:sqlite, for programs that run under Bun. Not exported from core's index.
+      "files": ["src/core/sqlite-store.ts"],
+      "rules": { "no-restricted-imports": "off" }
+    },
+    {
+      "files": ["src/dapp/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "regex": "(^|/)(wallet|relay|test-wallet)(/|$)", "message": "The dapp library shares only src/core with the wallet and the relay." },
+          { "regex": "^(bun|bun:.*|node:.*|viem.*)$", "message": "The dapp library runs in browsers too: no Bun, Node or viem." },
+          { "regex": "^@(walletconnect|reown)/", "message": "Clean-room: never depend on or copy from these packages (docs/compatibility.md)." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/wallet/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "regex": "(^|/)(dapp|relay|test-wallet)(/|$)", "message": "The wallet library shares only src/core with the dapp and the relay." },
+          { "regex": "^(bun|bun:.*|node:.*|viem.*)$", "message": "The wallet library holds no keys and runs anywhere: no Bun, Node or viem. Signing belongs to the wallet that uses it." },
+          { "regex": "^@(walletconnect|reown)/", "message": "Clean-room: never depend on or copy from these packages (docs/compatibility.md)." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/relay/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "regex": "(^|/)(dapp|wallet|test-wallet)(/|$)", "message": "The relay knows topics and sealed bytes, nothing about dapps or wallets." },
+          { "regex": "(^|/)core/(messages|seal|uri|store|channel)$", "message": "The relay can't open messages, so it has no use for this. It shares only the wire format (core/wire.ts) and mailbox checks (core/mailbox.ts)." },
+          { "regex": "^@(walletconnect|reown)/", "message": "Clean-room: never depend on or copy from these packages (docs/compatibility.md)." }
+        ] }]
+      }
+    }
+  ]
+}

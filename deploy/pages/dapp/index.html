@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Tryst demo: connect a wallet</title>
+    <link rel="icon" href="../shared/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../shared/style.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body class="dapp">
+    <header>
+      <img src="../shared/mark.svg" alt="" width="42" height="28" />
+      <strong>Tryst</strong>
+      <span class="tag">Demo on a test network</span>
+    </header>
+    <main>
+      <section id="stage" class="card" aria-live="polite"></section>
+      <section class="relay">
+        <h2>What the relay sees</h2>
+        <p>Your phone and this page never talk directly. A relay passes their messages on. Each one is sealed before it leaves, and padded to a standard size. This is what the relay gets from this page:</p>
+        <ol id="sent"></ol>
+        <p>Your browser also tells it your IP address and which site you’re on. This relay keeps no logs of them.</p>
+      </section>
+    </main>
+    <footer>
+      <p>This is a prototype that nobody has audited. Use it with test money only.</p>
+      <p>The relay runs on Cloudflare. Cloudflare can see IP addresses, which site is used and when messages pass, but not what they say.</p>
+    </footer>
+  </body>
+</html>
